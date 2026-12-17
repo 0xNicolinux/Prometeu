@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "prometeu-code.vercel.app" }],
+      "destination": "https://prometeu-nicolinux.vercel.app/code",
+      "permanent": false
+    }
+  ]
+}
