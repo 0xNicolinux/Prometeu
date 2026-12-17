@@ -18,6 +18,10 @@ O **Prometeu** é uma plataforma de curadoria que reúne ferramentas, cursos e o
 
 O projeto tem como foco a inclusão digital e o acesso a oportunidades de aprendizagem, desenvolvimento profissional e produtividade.
 
+## Prometeu Code
+
+Dentro da plataforma fica o **[Prometeu Code](https://prometeu-nicolinux.vercel.app/code)**, um curso próprio de programação, com identidade visual própria, disponível em `/code`.
+
 ## Categorias do catálogo
 
 O catálogo organiza recursos nas seguintes áreas:
