@@ -5,7 +5,7 @@ import {
   createRootRouteWithContext,
   useRouter,
   HeadContent,
-  Scripts,
+  Scripts, useRouterState,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -96,7 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap",
       },
     ],
   }),
@@ -107,9 +107,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const isCode = useRouterState({
+    select: (s) => s.location.pathname.replace(/\/+$/, "") === "/code",
+  });
+
   return (
-    <html lang="pt-BR" className="dark">
+    <html lang="pt-BR" className="dark" data-app={isCode ? "code" : undefined} suppressHydrationWarning>
       <head>
+        {isCode && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `try{var t=JSON.parse(localStorage.getItem("prometeu-code-theme")||"null");if(t&&t.dark===false)document.documentElement.classList.remove("dark")}catch(e){}`,
+            }}
+          />
+        )}
         <HeadContent />
       </head>
       <body>

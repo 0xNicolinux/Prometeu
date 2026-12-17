@@ -23,14 +23,9 @@ export function SiteFooter() {
               <h3 className="font-semibold text-foreground">Explorar</h3>
               <ul className="mt-3 space-y-2 text-muted-foreground">
                 <li>
-                  <a
-                    href="https://prometeu-code.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-primary"
-                  >
+                  <Link to="/code" className="hover:text-primary">
                     Prometeu Code
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <Link to="/guias/certificados-mec" className="hover:text-primary">

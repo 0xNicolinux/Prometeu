@@ -50,7 +50,7 @@ export const TOOLS: Tool[] = [
     language: "Português",
     certificate: false,
     categories: ["Cursos", "Programação"],
-    url: "https://prometeu-code.vercel.app/",
+    url: "/code",
     initials: "PC",
   },
   {

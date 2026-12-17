@@ -7,6 +7,7 @@ O site apresenta ferramentas confiáveis e gratuitas — muitas com certificado 
 ## Pages
 
 - [Início](/): Landing page com hero, categorias, biblioteca de ferramentas gratuitas, guia de como começar, impacto e sobre o projeto.
+- [Prometeu Code](/code): Curso interativo de lógica de programação, com exercícios em várias linguagens.
 
 ## Guias
 

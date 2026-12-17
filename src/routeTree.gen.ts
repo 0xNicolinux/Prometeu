@@ -9,18 +9,24 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CodeRouteImport } from './routes/code'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as GuiasCertificadosMecRouteImport } from './routes/guias.certificados-mec'
 
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CodeRoute = CodeRouteImport.update({
+  id: '/code',
+  path: '/code',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GuiasCertificadosMecRoute = GuiasCertificadosMecRouteImport.update({
@@ -31,48 +37,59 @@ const GuiasCertificadosMecRoute = GuiasCertificadosMecRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/code': typeof CodeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/guias/certificados-mec': typeof GuiasCertificadosMecRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/code': typeof CodeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/guias/certificados-mec': typeof GuiasCertificadosMecRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/code': typeof CodeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/guias/certificados-mec': typeof GuiasCertificadosMecRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sitemap.xml' | '/guias/certificados-mec'
+  fullPaths: '/' | '/code' | '/sitemap.xml' | '/guias/certificados-mec'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sitemap.xml' | '/guias/certificados-mec'
-  id: '__root__' | '/' | '/sitemap.xml' | '/guias/certificados-mec'
+  to: '/' | '/code' | '/sitemap.xml' | '/guias/certificados-mec'
+  id: '__root__' | '/' | '/code' | '/sitemap.xml' | '/guias/certificados-mec'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CodeRoute: typeof CodeRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   GuiasCertificadosMecRoute: typeof GuiasCertificadosMecRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/code': {
+      id: '/code'
+      path: '/code'
+      fullPath: '/code'
+      preLoaderRoute: typeof CodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guias/certificados-mec': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CodeRoute: CodeRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   GuiasCertificadosMecRoute: GuiasCertificadosMecRoute,
 }
